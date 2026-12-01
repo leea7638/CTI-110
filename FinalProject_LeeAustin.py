@@ -12,31 +12,31 @@ characters = {
     "1": {
         "name": "Enforcer",
         "luck": 10,
-        "strength": 90,
+        "armor": 90,
         "magic": 20
     },
     "2": {
         "name": "Robber",
         "luck": 80,
-        "strength": 40,
+        "armor": 40,
         "magic": 30
     },
     "3": {
         "name": "Chemist",
         "luck": 60,
-        "strength": 20,
+        "armor": 20,
         "magic": 90
     },
     "4": {
         "name": "Freelancer",
         "luck": 65,
-        "strength": 65,
+        "armor": 65,
         "magic": 40
     }
 }
 
 # TREASURE CHESTS
-treasures = [
+safes = [
     ("Lockbox", 50, 100),
     ("Strongbox", 300, 550),
     ("Security Safe", 700, 1000),
@@ -48,7 +48,7 @@ print("================================")
 print("     Safe Escape")
 print("================================")
 
-print("\nChoose your character:")
+print("Choose your character:")
 
 for key, character in characters.items():
     print(f"{key}. {character['name']}")
@@ -66,7 +66,7 @@ print(f"\nYou selected {player['name']}!")
 # DISPLAY CHARACTER STATS
 print("\nYour Stats:")
 print("Luck:", player["luck"])
-print("Strength:", player["strength"])
+print("armor:", player["armor"])
 print("Magic:", player["magic"])
 
 # GAME VARIABLES
@@ -90,19 +90,21 @@ while safes_opened < 5:
     if action == "1":
 
         # Select random chest
-        safe = random.choice(cash)
-
+        safe = random.choice(safes) # this is a list, so it gives us one safe
+        # get name, min, max from the safe
         safe_name = safe[0]
         min_cash = safe[1]
         max_cash = safe[2]
 
-        print(f"\nYou found a {safe_name}!")
+        print(f"You found a {safe_name}!")
+        # Maybe add a call to open_safe ONLY if the safe is trapped 
+        # because that function handles how your class avoids traps.
 
         # Character performance bonus
         bonus = player["luck"] / 100
 
         if player["name"] == "Enforcer":
-            bonus += player["strength"] / 500
+            bonus += player["armor"] / 500
 
         elif player["name"] == "Chemist":
             bonus += player["magic"] / 500
@@ -111,7 +113,7 @@ while safes_opened < 5:
             bonus += player["luck"] / 200
 
         elif player["name"] == "Freelancer":
-            bonus += player["strength"] / 500
+            bonus += player["armor"] / 500
 
         # Calculate treasure reward
         reward = random.randint(min_cash, max_cash)
@@ -144,9 +146,20 @@ while safes_opened < 5:
     if safes_opened == 5:
         print("\nYou opened all 5 safes!")
 
-def open_chest(character):
+def open_safe(character):
+    
+    character = {"Enforcer": 10, "Robber": 40, "Chemist": 20, "Freelancer": 30}
 
-    print(f"\n{character} approaches the safe...")
+    detection_chance = characters[character]
+
+    if random.randint(1, 100) <= detection_chance:
+        print(character, "detected the trap!")
+        return
+
+    if random.randint(1, 100) <= 30:
+        print(character, "triggered a trap!")
+    else:
+        print(character, "opened the safe successfully!")
 
     if character == "Robber":
         print("You disarm the security alarm.")
