@@ -204,9 +204,11 @@ def open_safe(player):
             print("the alarm activates, releasing a poisonous gas.")
             print("you are protected from the gas with your chem suit.")
             player["chemsuit"] -= 25
+            if player["chemsuit"] <= 0:
+                player["chemsuit"] = 0
             print("Your protection is now", player["chemsuit"], "%")
-        elif character == "Chemist":
-            player["health"] -= 25
+            if player["chemsuit"] <= 0:
+                player["health"] -= 25
             print("Your health is now", player["health"], "%")
 
 
