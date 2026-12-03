@@ -28,7 +28,8 @@ characters = {
         "luck": 60,
         "armor": 20,
         "magic": 90,
-        "health": 100
+        "health": 100,
+        "chemsuit": 100
     },
     "4": {
         "name": "Freelancer",
@@ -76,6 +77,7 @@ def main():
     print("armor:", player["armor"])
     print("Magic:", player["magic"])
     print("Health:", player["health"])
+    print("chemsuit:", player["chemsuit"])
 
     # GAME VARIABLES
     cash = 0
@@ -142,6 +144,9 @@ def main():
                 print("GAME OVER!")
                 break
 
+            if player["chemsuit"] <= 0:
+                print("\nYour chemsuit has been ruined!")
+
             print("\nCongratulations!")
             print(f"You earned {reward} dollars!")
 
@@ -198,11 +203,19 @@ def open_safe(player):
             print("You geiger counter detects fissile material.")
             print("the alarm activates, releasing a poisonous gas.")
             print("you are protected from the gas with your chem suit.")
+            player["chemsuit"] -= 25
+            print("Your protection is now", player["chemsuit"], "%")
+        elif character == "Chemist":
+            player["health"] -= 25
+            print("Your health is now", player["health"], "%")
+
 
         elif character == "Enforcer":
             print("You force the safe open!")
             print("The alarm activates and gunshot goes off.")
             print("you got hit but your body armor protects you.")
+            player["health"] -= 10
+            print("Your health is now", player["health"], "%")
 
         else:
             print("You open the safe...")
