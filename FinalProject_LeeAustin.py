@@ -2,7 +2,7 @@
 # 11/10/2026
 # Final Project
 # Making a game for the final project
-
+# https://docs.google.com/document/d/1hfO8Fc9eYsq8bMrdjhmIb7s_8a24w6gR_dcrJlnLc8o/edit?usp=sharing
 # treasure chest opening game with different characters to choose from that can impact your performance within the game.
 
 import random
@@ -77,7 +77,9 @@ def main():
     print("armor:", player["armor"])
     print("Magic:", player["magic"])
     print("Health:", player["health"])
-    print("chemsuit:", player["chemsuit"])
+
+    if "chemsuit" in player:
+        print("Chemsuit:", player["chemsuit"])
 
     # GAME VARIABLES
     cash = 0
@@ -144,8 +146,8 @@ def main():
                 print("GAME OVER!")
                 break
 
-            if player["chemsuit"] <= 0:
-                print("\nYour chemsuit has been ruined!")
+            if "chemsuit" in player and player["chemsuit"] <= 0:
+              print("\nYour chemsuit has been ruined!")
 
             print("\nCongratulations!")
             print(f"You earned {reward} dollars!")
